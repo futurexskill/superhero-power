@@ -1,0 +1,551 @@
+/* Comic Book Style Variables */
+:root {
+    --primary-blue: #4A90E2;
+    --secondary-red: #E74C3C;
+    --accent-yellow: #F1C40F;
+    --accent-green: #2ECC71;
+    --accent-purple: #9B59B6;
+    --accent-orange: #E67E22;
+    --dark-blue: #2C3E50;
+    --light-bg: #ECF0F1;
+    --comic-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    --comic-border: 4px solid #2C3E50;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.comic-background {
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 50%, rgba(255,255,255,0.1) 2px, transparent 2px);
+    background-size: 100px 100px;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideInDown 1s ease-out;
+}
+
+.main-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #FFFFFF;
+    text-shadow: 
+        4px 4px 0 var(--dark-blue),
+        8px 8px 0 rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-yellow);
+    font-weight: bold;
+    text-shadow: 2px 2px 0 var(--dark-blue);
+}
+
+/* Generator Section */
+.generator-section {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border: var(--comic-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--comic-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.generator-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shine 3s infinite;
+}
+
+.hero-display {
+    margin-bottom: 30px;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-red));
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--comic-shadow);
+    border: 3px solid white;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.hero-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 40%, transparent 40%);
+    border-radius: 50%;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: rotate 2s infinite linear;
+}
+
+.hero-name {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+.power-container {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.power-label {
+    font-family: 'Bangers', cursive;
+    font-size: 1rem;
+    color: var(--accent-yellow);
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.hero-power {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 5px;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+
+/* Button Styles */
+.controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-green), var(--primary-blue));
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+    color: var(--dark-blue);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--secondary-red), var(--accent-purple));
+    color: white;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-effect {
+    font-size: 1.5rem;
+    animation: pulse 1s infinite;
+}
+
+/* Favorites Section */
+.favorites-section {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border: var(--comic-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--comic-shadow);
+}
+
+.section-title {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+.favorites-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.no-favorites {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    grid-column: 1 / -1;
+    padding: 40px;
+}
+
+.favorite-hero {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: 2px solid var(--primary-blue);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    animation: slideInUp 0.5s ease-out;
+    transition: all 0.3s ease;
+}
+
+.favorite-hero:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.favorite-hero h4 {
+    color: var(--primary-blue);
+    font-family: 'Bangers', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.favorite-hero p {
+    color: var(--dark-blue);
+    font-weight: bold;
+}
+
+.remove-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--secondary-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Fun Facts */
+.fun-facts {
+    text-align: center;
+}
+
+.fact-bubble {
+    background: linear-gradient(135deg, var(--accent-yellow), #f39c12);
+    border: var(--comic-border);
+    border-radius: 20px;
+    padding: 20px;
+    display: inline-block;
+    box-shadow: var(--comic-shadow);
+    animation: float 3s ease-in-out infinite;
+}
+
+.fact-bubble h4 {
+    font-family: 'Bangers', cursive;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.fact-bubble p {
+    color: var(--dark-blue);
+    font-weight: bold;
+}
+
+/* Comic Effects */
+.comic-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.pow-effect,
+.boom-effect,
+.zap-effect {
+    position: absolute;
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent-yellow);
+    text-shadow: 3px 3px 0 var(--dark-blue);
+    opacity: 0;
+    transform: scale(0);
+    animation-fill-mode: forwards;
+}
+
+.pow-effect {
+    top: 20%;
+    left: 10%;
+}
+
+.boom-effect {
+    top: 30%;
+    right: 15%;
+}
+
+.zap-effect {
+    bottom: 25%;
+    left: 20%;
+}
+
+.show-effect {
+    animation: comicPop 0.8s ease-out;
+}
+
+/* Floating Elements */
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 4s ease-in-out infinite;
+}
+
+.star:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(3) {
+    bottom: 30%;
+    left: 5%;
+    animation-delay: 2s;
+}
+
+.star:nth-child(4) {
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+/* Animations */
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes comicPop {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .favorites-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-card {
+        padding: 20px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .generator-section,
+    .favorites-section {
+        padding: 20px;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .hero-name {
+        font-size: 1.5rem;
+    }
+}

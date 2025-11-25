@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superhero Power Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="comic-background">
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="main-title">🦸‍♀️ SUPERHERO GENERATOR 🦸‍♂️</h1>
+                <p class="subtitle">Create amazing superhero combinations!</p>
+            </header>
+
+            <!-- Main Generator Section -->
+            <section class="generator-section">
+                <div class="hero-display" id="heroDisplay">
+                    <div class="hero-card">
+                        <div class="hero-icon">🦸</div>
+                        <h2 class="hero-name" id="heroName">Click Generate to create your hero!</h2>
+                        <div class="power-container">
+                            <span class="power-label">SUPERPOWER:</span>
+                            <p class="hero-power" id="heroPower">Ready for action!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <span class="btn-text">GENERATE HERO!</span>
+                        <span class="btn-effect">💥</span>
+                    </button>
+                    <button class="btn btn-secondary" id="saveBtn" disabled>
+                        <span class="btn-text">SAVE FAVORITE</span>
+                        <span class="btn-effect">⭐</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Saved Heroes Section -->
+            <section class="favorites-section">
+                <h3 class="section-title">🌟 MY FAVORITE HEROES 🌟</h3>
+                <div class="favorites-container" id="favoritesContainer">
+                    <div class="no-favorites">
+                        <p>No heroes saved yet! Generate and save your favorites!</p>
+                    </div>
+                </div>
+                <button class="btn btn-danger" id="clearBtn" style="display: none;">
+                    <span class="btn-text">CLEAR ALL</span>
+                    <span class="btn-effect">🗑️</span>
+                </button>
+            </section>
+
+            <!-- Fun Facts Section -->
+            <section class="fun-facts">
+                <div class="fact-bubble">
+                    <h4>🎯 Pro Tip!</h4>
+                    <p>Try generating multiple heroes to find the funniest combinations!</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Comic Book Effects -->
+        <div class="comic-effects">
+            <div class="pow-effect" id="powEffect">POW!</div>
+            <div class="boom-effect" id="boomEffect">BOOM!</div>
+            <div class="zap-effect" id="zapEffect">ZAP!</div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="star">⭐</div>
+            <div class="star">✨</div>
+            <div class="star">💫</div>
+            <div class="star">🌟</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
